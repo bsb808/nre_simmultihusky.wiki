@@ -14,7 +14,7 @@ The multihusky.launch file is a working example that instantiates two simulated 
 Consider as the starting point the husky_empty_world.launch file included in the [husky_gazebo](http://wiki.ros.org/husky_gazebo) package and described in the brief [Simulating Husky] (http://wiki.ros.org/husky_gazebo/Tutorials/Simulating%20Husky) tutorial.
 
 Here is a diagram of the various files that are included in that launch file.
-
+![flowchart](https://github.com/bsb808/nre_simmultihusky/blob/master/images/monohusky.png)
 There are a lot of levels of abstraction.  The problem is that we have to make changes that need to percolate down to many of these files.  Here is an abbreviated list of things that need to be done to adapt this one robot example to allow for multiple simulated robots.
 
  1. husky_empty_world.launch: To spawn multiple instances of the husky simulation, control, etc. use group tags to define a namespace for each instance.  Also need a tf_prefix for each instance. 
