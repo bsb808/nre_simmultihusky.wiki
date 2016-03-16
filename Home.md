@@ -10,15 +10,23 @@ The multihusky.launch file is a working example that instantiates two simulated 
 
 # Description: multihusky.launch
 
-Description of what you should see.
+With any luck the command above should just work.  From there, to learn what it does, I'd recommend going over the multihusky.launch file in the package which will lead you to the husky.launch fi le which does the heavy lifting of setting up the each Husky.  Here is a high-level outline of what the example does...
 
-![tf tree](https://github.com/bsb808/nre_simmultihusky/blob/master/images/rqt_tf_tree_duo_crop.png)
+
+Here are some screen captures and images to illustrate what you should see if things are working properly.
+
+Two Huskies in Gazebo and rviz
 
 ![gazebo](https://github.com/bsb808/nre_simmultihusky/blob/master/images/gazebo2016-03-1611:34:36.png)
 
 ![rviz](https://github.com/bsb808/nre_simmultihusky/blob/master/images/rviz_screenshot_2016_03_16-11_32_32.png)
 
+rosgraph showing what talks to what. Note the two namespaces (h1 and h2)
 ![graph](https://github.com/bsb808/nre_simmultihusky/blob/master/images/rosgraph_duo.png)
+
+View from rqt_tf_tree to try and make sense of the tf arrangement.  Getting this right was 90% of the difficulty of getting this example to work.
+![tf tree](https://github.com/bsb808/nre_simmultihusky/blob/master/images/rqt_tf_tree_duo_crop.png)
+
 
 # Notes on Developing multihusky.launch
 Consider as the starting point the husky_empty_world.launch file included in the [husky_gazebo](http://wiki.ros.org/husky_gazebo) package and described in the brief [Simulating Husky] (http://wiki.ros.org/husky_gazebo/Tutorials/Simulating%20Husky) tutorial.
