@@ -12,6 +12,21 @@ The multihusky.launch file is a working example that instantiates two simulated 
 
 With any luck the command above should just work.  From there, to learn what it does, I'd recommend going over the multihusky.launch file in the package which will lead you to the husky.launch fi le which does the heavy lifting of setting up the each Husky.  Here is a high-level outline of what the example does...
 
+  * multihusky.launch: 
+    * Starts Gazebo (both the sim engine and the gui)
+    * Start some visualization and debugging tools (rviz, rqt_console, etc.)
+    * For each instance of of a husky, setup the namespace, define the initial pose and include husky.launch
+    * husky.launch:
+      * Accept namespace and initial pose arguments from multihusky.launch
+      * Set the tf_prefix based on the namespace
+      * Call a xacro robot_description with namespace and tf_prefix arguments
+      * Spawn the Husky model in Gazebo using gazebo_ros
+      * Start a robot_state_publiser node
+      * Start a control_manager spawner and spawn the husky_joint_publisher and husky_velocity_controller.  Set the  base_frame_id of the husky_velocity_controller to include the specific tf_prefix.
+      * Start a ekf_localization node including the appropriate map, odom and base frame id's
+      * Start a static_transform_publisher node to establish the tf transfrom from the map to the specific odom frame.
+      * Start a marker_server node to allow user to drive Husky from rviz
+      * Start a twist_mux node which allows prioritized mixing of multiple cmd_vel messages
 
 Here are some screen captures and images to illustrate what you should see if things are working properly.
 
