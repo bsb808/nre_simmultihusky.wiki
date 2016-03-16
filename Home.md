@@ -10,6 +10,16 @@ The multihusky.launch file is a working example that instantiates two simulated 
 
 # Description: multihusky.launch
 
+Description of what you should see.
+
+![tf tree](https://github.com/bsb808/nre_simmultihusky/blob/master/images/rqt_tf_tree_duo_crop.png)
+
+![gazebo](https://github.com/bsb808/nre_simmultihusky/blob/master/images/gazebo2016-03-1611:34:36.png)
+
+![rviz](https://github.com/bsb808/nre_simmultihusky/blob/master/images/rviz_screenshot_2016_03_16-11_32_32.png)
+
+![graph](https://github.com/bsb808/nre_simmultihusky/blob/master/images/rosgraph_duo.png)
+
 # Notes on Developing multihusky.launch
 Consider as the starting point the husky_empty_world.launch file included in the [husky_gazebo](http://wiki.ros.org/husky_gazebo) package and described in the brief [Simulating Husky] (http://wiki.ros.org/husky_gazebo/Tutorials/Simulating%20Husky) tutorial.
 
