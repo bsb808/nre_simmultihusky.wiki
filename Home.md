@@ -16,5 +16,12 @@ Consider as the starting point the husky_empty_world.launch file included in the
 Here is a diagram of the various files that are included in that launch file.
 
 There are a lot of levels of abstraction.  The problem is that we have to make changes that need to percolate down to many of these files.  Here is an abbreviated list of things that need to be done to adapt this one robot example to allow for multiple simulated robots.
-1. todo
-2. todo
+
+ 1. husky_empty_world.launch: To spawn multiple instances of the husky simulation, control, etc. use group tags to define a namespace for each instance.  Also need a tf_prefix for each instance. 
+ 2. spawn_husky.launch: Define arguments for both namespace and tf_prefix specific to each robot instance. 
+ 3. control.launch: Define the base_frame_id for the husky_velocity_controller (diff_drive_controller) so that Gazebo generates the appropriate tr_prefix.  
+ 4. localization.yaml: add the map_frame configuration for the map tf.
+ 5. description.gazebo.xacro: We need to explicitly pass the namespace to the gazebo_ros_control plugin
+ 6. husky.gazebo.xacro: We need to explicitly pass the namespace to the imu_controller and gps_controller plugins.  We also need to include a tf prefix in the frameId parameter.
+
+The real issue isn't that there is a lot of changes to make, but the challenge is that you need to make these changes to six different files on four different levels of abstraction.  
