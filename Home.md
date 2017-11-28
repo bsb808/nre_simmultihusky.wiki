@@ -6,6 +6,12 @@ This is an example of simulating and controlling multiple Husky robots.  It is b
 
 The multihusky.launch file is a working example that instantiates two simulated Huskies in Gazebo.  The rviz setup is capable of using the interactive_marker_server to publish velocity commands to each Husky.
 
+You will need to install the clearpath package...
+
+`sudo apt-get install ros-indigo-husky-simulator`
+
+Then after you have this package in your workspace: `git clone`, `catkin_make`, `source devel/setup.bash`, 
+
 `roslaunch nre_simmultihusky multihusky.launch`
 
 # Description: multihusky.launch
